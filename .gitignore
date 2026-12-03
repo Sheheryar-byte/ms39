@@ -1,0 +1,12 @@
+.next
+node_modules
+.vercel
+.env
+.env*.local
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+
+# Raw source assets at root (optimised web media is in public/media/)
+/*.mp4
+/*.docx
