@@ -80,6 +80,7 @@ export default function VideoPlayer({ name, label, priority, className = "", con
   useEffect(() => {
     const el = ref.current;
     if (!el || !src) return;
+    if (el.readyState >= 2) setReady(true);
     const io = new IntersectionObserver(
       ([entry]) => {
         const v = ref.current;

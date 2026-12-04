@@ -13,16 +13,16 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (VERCEL_HOST ? (VERCEL_HOST.startsWith("http") ? VERCEL_HOST : `https://${VERCEL_HOST}`) : "http://localhost:3000")
 ).replace(/\/$/, "");
-export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "92518439993";
+export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923208113747";
 export const HOSPITAL = "Amanat Eye Hospital";
-export const PRIMARY_PHONE = "+92 51 843 9993";
+export const PRIMARY_PHONE = "03208113747";
 
 export const BRANCHES: Branch[] = [
   {
     slug: "rawalpindi",
     city: "Rawalpindi",
     address: "10-D Mayo Road, Civil Lines, Rawalpindi",
-    phones: ["+92 51 843 9993"],
+    phones: ["03208113747"],
     ms39: true,
     mapQuery: "Amanat Eye Hospital, 10-D Mayo Road, Civil Lines, Rawalpindi",
   },
@@ -30,7 +30,7 @@ export const BRANCHES: Branch[] = [
     slug: "islamabad",
     city: "Islamabad",
     address: "2nd Floor, Razia Sharif Plaza, Jinnah Avenue, Blue Area, G-7/3, Islamabad",
-    phones: ["+92 51 843 8021", "+92 51 843 9993"],
+    phones: ["03208113747", "+92 51 843 8021"],
     ms39: true,
     mapQuery: "Amanat Eye Hospital, Razia Sharif Plaza, Jinnah Avenue, Blue Area, Islamabad",
   },
@@ -56,7 +56,7 @@ export const MS39_BRANCHES = BRANCHES.filter((b) => b.ms39);
 
 export const getBranch = (slug: string) => BRANCHES.find((b) => b.slug === slug);
 
-/** "0300 0515873" -> "tel:+923000515873" ; "+92 51 843 9993" -> "tel:+92518439993" */
+/** "03208113747" -> "tel:+923208113747" ; "+92 51 843 8021" -> "tel:+92518438021" */
 export function telHref(phone: string) {
   const digits = phone.replace(/[^\d+]/g, "");
   return `tel:${digits.startsWith("+") ? digits : "+92" + digits.replace(/^0/, "")}`;

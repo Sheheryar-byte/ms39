@@ -31,7 +31,6 @@ const STEPS = [
 export default function JourneyTimeline() {
   const listRef = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const list = listRef.current;
@@ -46,10 +45,10 @@ export default function JourneyTimeline() {
       items.forEach((it, i) => {
         if (it.getBoundingClientRect().top < line) a = i;
       });
-      setActive(a);
+      setActive((prev) => (prev === a ? prev : a));
       const r = list.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (line - r.top) / r.height));
-      setProgress(p);
+      list.style.setProperty("--p", String(p));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -75,7 +74,7 @@ export default function JourneyTimeline() {
           <p className="journey-now-title" aria-hidden="true">{STEPS[active].title}</p>
         </div>
       </div>
-      <ol className="journey-list" ref={listRef} style={{ ["--p" as string]: progress }}>
+      <ol className="journey-list" ref={listRef}>
         {STEPS.map((s, i) => (
           <li key={s.title} className={i <= active ? "is-reached" : ""} aria-current={i === active ? "step" : undefined}>
             <span className="j-node" aria-hidden="true" />

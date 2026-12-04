@@ -64,7 +64,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               </span>
             </div>
             <div className="loc-card">
-              <p className="loc-line"><Pin width={20} height={20} /><span><address>{b.address}</address></span></p>
+              <div className="loc-line"><Pin width={20} height={20} /><address>{b.address}</address></div>
               <p className="loc-line"><Phone width={20} height={20} /><span>
                 {b.phones.map((p, i) => (<span key={p}>{i > 0 && " | "}<a href={telHref(p)}>{p}</a></span>))}
               </span></p>

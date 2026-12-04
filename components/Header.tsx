@@ -40,7 +40,7 @@ export default function Header() {
         Skip to content
       </a>
       <div className="wrap header-row">
-        <Link href={ROUTES.pillar} className="brand" aria-label="Amanat Eye Hospital — MS-39 Guided Femto LASIK">
+        <Link href={ROUTES.pillar} className="brand" aria-label="MS39">
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.5">
               <circle cx="16" cy="16" r="13" />
@@ -49,8 +49,7 @@ export default function Header() {
             </svg>
           </span>
           <span className="brand-text">
-            <strong>Amanat Eye Hospital</strong>
-            <em>MS-39 Guided Femto LASIK</em>
+            <strong>MS39</strong>
           </span>
         </Link>
 
