@@ -6,12 +6,12 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <p className="footer-title">{HOSPITAL}</p>
+          <p className="footer-title"></p>
           <p className="footer-lede">Detailed eye assessment before every glasses removal recommendation.</p>
           <div className="footer-contact">
-            <a href={telHref(PRIMARY_PHONE)}>Call {PRIMARY_PHONE}</a>
+            <a href={telHref(PRIMARY_PHONE)}></a>
             <a href={whatsappHref(WHATSAPP_DEFAULT_TEXT)} target="_blank" rel="noopener noreferrer">
-              WhatsApp the hospital
+              
             </a>
           </div>
         </div>
