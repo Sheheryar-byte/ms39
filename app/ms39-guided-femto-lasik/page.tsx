@@ -181,7 +181,7 @@ export default function PillarPage() {
       {/* 01 — HERO */}
       <section className="hero" aria-labelledby="hero-h1">
         <div className="hero-media">
-          <VideoPlayer name="hero" label="Cinematic animation of a human eye being scanned for corneal imaging" priority controlsClassName="vp-toggle-hero" />
+          <VideoPlayer name="hero" label="Cinematic animation of a human eye being scanned for corneal imaging" priority />
           <div className="hero-shade" aria-hidden="true" />
         </div>
         <div className="hero-hud" aria-hidden="true">
