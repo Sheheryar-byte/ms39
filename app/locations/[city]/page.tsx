@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Reveal from "@/components/Reveal";
-import { ButtonLink } from "@/components/Cta";
+import { BookCta, ButtonLink } from "@/components/Cta";
 import { Check, Phone, Pin, WhatsApp, Info } from "@/components/Icons";
 import { buildMetadata } from "@/lib/seo";
 import { BRANCHES, getBranch, HOSPITAL, MS39_BRANCHES, ROUTES, SITE_URL, telHref, whatsappHref } from "@/lib/site";
@@ -71,7 +71,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               </span></p>
               <div className="btn-row">
                 {b.ms39 ? (
-                  <ButtonLink href={ROUTES.book}>Book Your Eye Assessment</ButtonLink>
+                  <BookCta>Book Your Eye Assessment</BookCta>
                 ) : (
                   <a className="btn btn-primary" href={telHref(b.phones[0])}><Phone width={18} height={18} /><span>Call this branch</span></a>
                 )}
@@ -92,7 +92,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               <>
                 <p className="lede">Your eye assessment at our {b.city} branch includes detailed 3D corneal imaging. Your surgeon then determines whether MS-39 Guided Femto LASIK is suitable for you.</p>
                 <div className="btn-row">
-                  <ButtonLink href={ROUTES.book}>Book Your Eye Assessment</ButtonLink>
+                  <BookCta>Book Your Eye Assessment</BookCta>
                   <ButtonLink href={ROUTES.pillar} variant="ghost">About MS-39 Technology</ButtonLink>
                 </div>
                 <p className="fine">Contact us by call or <a className="text-link" href={whatsappHref(`Hello Amanat Eye Hospital, I would like to book an assessment at the ${b.city} branch.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a> to arrange your visit.</p>
@@ -102,7 +102,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
                 <p className="notice notice-info"><Info width={20} height={20} /><span><strong>Important note:</strong> MS-39 Guided Femto LASIK is currently available only at our Rawalpindi and Islamabad branches. Please contact our team to book your assessment at either location.</span></p>
                 <div className="btn-row">
                   {MS39_BRANCHES.map((m) => (<ButtonLink key={m.slug} href={`/locations/${m.slug}/`} variant="ghost">{m.city} branch</ButtonLink>))}
-                  <ButtonLink href={ROUTES.book}>Book Consultation</ButtonLink>
+                  <BookCta>Book Your Eye Assessment</BookCta>
                 </div>
               </>
             )}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRANCHES, HOSPITAL, PRIMARY_PHONE, ROUTES, telHref, whatsappHref, WHATSAPP_DEFAULT_TEXT } from "@/lib/site";
+import { HOSPITAL, PRIMARY_PHONE, ROUTES, telHref, whatsappHref, WHATSAPP_DEFAULT_TEXT } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -13,7 +13,6 @@ export default function Footer() {
             <a href={whatsappHref(WHATSAPP_DEFAULT_TEXT)} target="_blank" rel="noopener noreferrer">
               WhatsApp the hospital
             </a>
-            <Link href={ROUTES.book}>Book an eye assessment</Link>
           </div>
         </div>
 
@@ -24,32 +23,8 @@ export default function Footer() {
             <li><Link href={ROUTES.screening}>Candidacy &amp; Screening</Link></li>
             <li><Link href={ROUTES.cost}>Cost &amp; Financing</Link></li>
             <li><Link href={ROUTES.locations}>Locations</Link></li>
-            <li><Link href={ROUTES.book}>Book Consultation</Link></li>
           </ul>
         </nav>
-
-        <div className="footer-col footer-branches">
-          <h2>Branches</h2>
-          <ul>
-            {BRANCHES.map((b) => (
-              <li key={b.slug}>
-                <Link href={`/locations/${b.slug}/`}>
-                  {b.city}
-                  {b.ms39 && <span className="tag-ms39">MS-39</span>}
-                </Link>
-                <span className="footer-addr">{b.address}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="wrap footer-legal">
-        <p>
-          MS-39 Guided Femto LASIK is currently available only at the Rawalpindi and Islamabad branches. Suitability for
-          any glasses removal procedure is determined only after a professional ophthalmological assessment. Outcomes and
-          recovery vary between individuals.
-        </p>
-        <p>© {new Date().getFullYear()} {HOSPITAL}. All rights reserved.</p>
       </div>
     </footer>
   );

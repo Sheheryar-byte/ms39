@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Reveal from "@/components/Reveal";
-import { BookCta, ContactActions } from "@/components/Cta";
 import { ArrowRight, Check, Pin } from "@/components/Icons";
 import { buildMetadata } from "@/lib/seo";
-import { BRANCHES, HOSPITAL, ROUTES, SITE_URL, telHref } from "@/lib/site";
+import { HOSPITAL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Eye Clinics Using SCHWIND MS-39 Technology Worldwide",
@@ -190,45 +189,6 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      <section className="sec sec-clinical locs" aria-labelledby="pk-branches-h2">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <p className="eyebrow">Pakistan branches</p>
-            <h2 id="pk-branches-h2" className="display-md">Amanat Eye Hospital Branch Details &amp; Maps</h2>
-            <p className="lede">Select a branch below for local directions and phone numbers.</p>
-          </Reveal>
-          <ul className="branch-list">
-            {BRANCHES.map((b) => (
-              <Reveal as="li" key={b.slug} className={b.ms39 ? "is-ms39" : ""}>
-                <h3><Link href={`/locations/${b.slug}/`}>{b.city}</Link></h3>
-                <p>{b.address}</p>
-                <p className="phones">
-                  {b.phones.map((p, i) => (
-                    <span key={p}>{i > 0 && " | "}<a href={telHref(p)}>{p}</a></span>
-                  ))}
-                </p>
-                <span className={b.ms39 ? "badge badge-on" : "badge"}>
-                  {b.ms39 ? <><Check width={14} height={14} /> MS-39 Guided Femto LASIK available</> : "MS-39 not offered at this branch"}
-                </span>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="notice">
-            <strong>Important Note:</strong> MS-39 Guided Femto LASIK is currently available only at our Rawalpindi and Islamabad branches. Please contact our team to book your assessment at either location.
-          </p>
-        </div>
-      </section>
-
-      <section className="sec final-cta" aria-labelledby="loc-cta-h2">
-        <div className="wrap narrow center">
-          <Reveal>
-            <h2 id="loc-cta-h2" className="display-md">Understand your eyes before you decide on surgery.</h2>
-            <p className="lede">Book an eye assessment at our Rawalpindi or Islamabad branch to find out whether MS-39 Guided Femto LASIK is suitable for you.</p>
-            <div className="btn-row center"><BookCta>Book Your Eye Assessment</BookCta></div>
-            <ContactActions />
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

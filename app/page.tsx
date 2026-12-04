@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import VideoPlayer from "@/components/VideoPlayer";
 import Reveal from "@/components/Reveal";
 import JourneyTimeline from "@/components/JourneyTimeline";
-import { BookCta, ButtonLink, ContactActions } from "@/components/Cta";
+import { BookCta, ButtonLink } from "@/components/Cta";
 import { EpitheliumMap, OctSection, ScanRings, TopographyDiagram } from "@/components/Diagrams";
-import { ArrowDown, Check, Pin, Play } from "@/components/Icons";
+import { ArrowDown, Pin, Play } from "@/components/Icons";
 import { buildMetadata } from "@/lib/seo";
-import { BRANCHES, HOSPITAL, ROUTES, SITE_URL, telHref } from "@/lib/site";
+import { HOSPITAL, ROUTES, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "MS-39 Guided Femto LASIK Glasses Removal Surgery in Pakistan",
@@ -515,49 +515,8 @@ export default function PillarPage() {
         </div>
       </section>
 
-      {/* 13 — FINAL CTA */}
-      <section className="sec final-cta" aria-labelledby="final-h2">
-        <ScanRings className="final-rings" />
-        <div className="wrap narrow center">
-          <Reveal>
-            <h2 id="final-h2" className="display-lg">Understand your eyes before you decide on surgery.</h2>
-            <p className="lede">Book an eye assessment to find out whether MS-39 Guided Femto LASIK is suitable for you.</p>
-            <div className="btn-row center"><BookCta>Book Your Eye Assessment</BookCta></div>
-            <ContactActions />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 14 — LOCATIONS */}
-      <section className="sec sec-clinical locs" aria-labelledby="loc-h2">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <h2 id="loc-h2" className="display-md">Visit Amanat Eye Hospital</h2>
-            <p className="lede">Find an Amanat Eye Hospital branch near you for your glasses removal assessment.</p>
-          </Reveal>
-          <ul className="branch-list">
-            {BRANCHES.map((b) => (
-              <Reveal as="li" key={b.slug} className={b.ms39 ? "is-ms39" : ""}>
-                <h3><Link href={`/locations/${b.slug}/`}>{b.city}</Link></h3>
-                <p>{b.address}</p>
-                <p className="phones">
-                  {b.phones.map((p, i) => (
-                    <span key={p}>{i > 0 && " | "}<a href={telHref(p)}>{p}</a></span>
-                  ))}
-                </p>
-                <span className={b.ms39 ? "badge badge-on" : "badge"}>
-                  {b.ms39 ? <><Check width={14} height={14} /> MS-39 Guided Femto LASIK available</> : "MS-39 not offered at this branch"}
-                </span>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="notice"><strong>Important Note:</strong> MS-39 Guided Femto LASIK is currently available only at our Rawalpindi and Islamabad branches. Please contact our team to book your assessment at either location.</p>
-          <div className="btn-row"><BookCta>Book Your Eye Assessment</BookCta></div>
-        </div>
-      </section>
-
-      {/* 15 — FAQS */}
-      <section id="faq" className="sec sec-paper faqs" aria-labelledby="faq-h2">
+      {/* 13 — FAQS */}
+      <section id="faq" className="sec sec-clinical faqs" aria-labelledby="faq-h2">
         <div className="wrap faq-grid">
           <Reveal className="faq-aside">
             <div className="faq-sticky">

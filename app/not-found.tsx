@@ -10,7 +10,7 @@ export default function NotFound() {
         <p className="lede">Try the MS-39 technology overview or book an eye assessment.</p>
         <div className="btn-row">
           <ButtonLink href={ROUTES.pillar}>MS-39 Technology</ButtonLink>
-          <ButtonLink href={ROUTES.book} variant="ghost">Book Consultation</ButtonLink>
+          <ButtonLink href={ROUTES.locations} variant="ghost">Locations</ButtonLink>
         </div>
       </div>
     </section>

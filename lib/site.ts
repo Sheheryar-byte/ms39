@@ -72,7 +72,6 @@ export const ROUTES = {
   screening: "/candidacy-and-screening/",
   cost: "/cost-and-financing/",
   locations: "/locations/",
-  book: "/book-consultation/",
 } as const;
 
 export const NAV = [

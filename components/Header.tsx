@@ -69,9 +69,6 @@ export default function Header() {
             <a className="header-phone" href={telHref(PRIMARY_PHONE)} aria-label={`Call ${PRIMARY_PHONE}`}>
               <Phone width={18} height={18} />
             </a>
-            <Link href={ROUTES.book} className="btn btn-primary btn-sm header-cta" aria-current={pathname.startsWith(ROUTES.book) ? "page" : undefined}>
-              Book Consultation
-            </Link>
             <button
               type="button"
               className="menu-btn"
@@ -93,9 +90,6 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <Link href={ROUTES.book} className="btn btn-primary btn-block" onClick={() => setOpen(false)}>
-            Book Consultation
-          </Link>
         </nav>
         <p className="mobile-nav-note">
           MS-39 Guided Femto LASIK is available at our Rawalpindi and Islamabad branches.

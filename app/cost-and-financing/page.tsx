@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { BookCta, ContactActions } from "@/components/Cta";
-import { Check } from "@/components/Icons";
 import { buildMetadata } from "@/lib/seo";
-import { HOSPITAL, ROUTES, SITE_URL } from "@/lib/site";
+import { HOSPITAL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Cost and Financing for MS-39 Guided Femto LASIK",
@@ -138,17 +135,6 @@ export default function CostPage() {
         </div>
       </section>
 
-      <section className="sec final-cta" aria-labelledby="p-h2">
-        <div className="wrap narrow center">
-          <Reveal>
-            <h2 id="p-h2" className="display-md">Understand your eyes before you decide on surgery.</h2>
-            <p className="lede">Book an eye assessment to find out whether MS-39 Guided Femto LASIK is suitable for you and receive a personalised quote.</p>
-            <div className="btn-row center"><BookCta>Book Your Eye Assessment</BookCta></div>
-            <ContactActions />
-            <p className="fine"><Check width={14} height={14} /> Related: <Link className="text-link" href={ROUTES.screening}>Candidacy &amp; Screening</Link> · <Link className="text-link" href={ROUTES.pillar}>MS-39 Technology</Link> · <Link className="text-link" href={ROUTES.locations}>Locations</Link></p>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

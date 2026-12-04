@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Phone, WhatsApp } from "./Icons";
-import { PRIMARY_PHONE, ROUTES, telHref, whatsappHref, WHATSAPP_DEFAULT_TEXT } from "@/lib/site";
+import { PRIMARY_PHONE, telHref, whatsappHref, WHATSAPP_DEFAULT_TEXT } from "@/lib/site";
 
 type Variant = "primary" | "ghost" | "light" | "dark-ghost";
 
@@ -46,7 +46,8 @@ export function ContactActions({ dark = false, phone = PRIMARY_PHONE }: { dark?:
 }
 
 export const BookCta = ({ children = "Book Your Eye Assessment", variant = "primary" as Variant }) => (
-  <ButtonLink href={ROUTES.book} variant={variant}>
-    {children}
-  </ButtonLink>
+  <a className={`btn btn-${variant}`} href={whatsappHref(WHATSAPP_DEFAULT_TEXT)} target="_blank" rel="noopener noreferrer">
+    <span>{children}</span>
+    <ArrowRight width={18} height={18} />
+  </a>
 );
