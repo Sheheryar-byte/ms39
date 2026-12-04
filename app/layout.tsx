@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "MS-39 Guided Femto LASIK glasses removal surgery in Pakistan — advanced 3D corneal mapping and a detailed eye assessment at Amanat Eye Hospital.",
   applicationName: HOSPITAL,
   robots: { index: true, follow: true },
+  verification: { google: "gSd4RKJSCUzX9kgQnmuUCDZkZPEvx3JwYejb7VSbyi8" },
 };
 
 export const viewport: Viewport = {
