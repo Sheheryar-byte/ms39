@@ -3,6 +3,12 @@ const nextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/ms39-guided-femto-lasik", destination: "/", permanent: true },
+      { source: "/ms39-guided-femto-lasik/", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

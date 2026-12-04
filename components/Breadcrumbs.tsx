@@ -3,9 +3,9 @@ import { SITE_URL } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export default function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
-  const all = [{ name: "MS-39 Guided Femto LASIK", path: "/ms39-guided-femto-lasik/" }, ...items.filter((i) => i.path !== "/ms39-guided-femto-lasik/")];
-  // The pillar is the site root; avoid duplicating when we are on the pillar itself
-  const crumbs = items.length === 1 && items[0].path === "/ms39-guided-femto-lasik/" ? items : all;
+  const all = [{ name: "MS-39 Guided Femto LASIK", path: "/" }, ...items.filter((i) => i.path !== "/")];
+  // Avoid duplicating the root item if Breadcrumbs is ever rendered on the home page
+  const crumbs = items.length === 1 && items[0].path === "/" ? items : all;
   return (
     <nav aria-label="Breadcrumb" className="crumbs">
       <ol>

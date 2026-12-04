@@ -10,7 +10,7 @@ export default function Header() {
   const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const overHero = pathname.startsWith("/ms39-guided-femto-lasik");
+  const overHero = pathname === "/";
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -32,7 +32,10 @@ export default function Header() {
   }, [open]);
 
   const dark = overHero && !scrolled && !open;
-  const isActive = (n: { href: string; match?: string }) => pathname.startsWith(n.match ?? n.href);
+  const isActive = (n: { href: string; match?: string }) => {
+    const target = n.match ?? n.href;
+    return target === "/" ? pathname === "/" : pathname.startsWith(target);
+  };
 
   return (
     <header className={`site-header ${dark ? "is-dark" : "is-light"} ${scrolled ? "is-scrolled" : ""}`}>
