@@ -78,6 +78,69 @@ const stories = [
   },
 ];
 
+const faqs = [
+  {
+    q: "What Is MS-39 Guided Femto LASIK, and How Does It Work?",
+    a: "MS-39 Guided Femto LASIK combines detailed 3D corneal mapping with Femto LASIK technology. The scans help the surgeon assess the cornea and plan the procedure before reshaping it with lasers.",
+  },
+  {
+    q: "Is the MS-39 a Laser or a Diagnostic Scanner?",
+    a: "MS-39 is a diagnostic scanner, not a laser. It uses OCT and Placido imaging to examine the cornea and provide detailed measurements for surgical planning.",
+  },
+  {
+    q: "What Does the MS-39 Actually Measure?",
+    a: "MS-39 measures the cornea’s shape, curvature and epithelial thickness. It also provides cross-sectional images of the cornea.",
+  },
+  {
+    q: "Why Does Epithelial Thickness Mapping Matter Before LASIK?",
+    a: "Epithelial thickness mapping shows variations in the cornea’s outermost layer. This information helps the surgeon assess corneal health and identify irregularities before surgery.",
+  },
+  {
+    q: "How Is MS-39 Guided Femto LASIK Different from Standard Femto LASIK?",
+    a: "Standard Femto LASIK uses diagnostic tests to assess suitability and plan treatment. MS-39 Guided Femto LASIK adds detailed corneal mapping and epithelial thickness measurements to the assessment.",
+  },
+  {
+    q: "Who Is an Ideal Candidate for MS-39 Guided Femto LASIK?",
+    a: "Suitable candidates generally have a stable glasses prescription, healthy eyes and adequate corneal thickness. A detailed eye assessment is necessary to determine eligibility.",
+  },
+  {
+    q: "What Prescription Range Can MS-39 Guided Femto LASIK Treat?",
+    a: "The treatable prescription range depends on several factors, including corneal thickness, shape and overall eye health. Your surgeon can confirm suitability after reviewing your scans and prescription.",
+  },
+  {
+    q: "Can I Have MS-39 Guided Femto LASIK If I Have Thin Corneas?",
+    a: "Thin corneas may affect your suitability for Femto LASIK. The surgeon must assess corneal thickness, structure and other scan results before recommending a procedure.",
+  },
+  {
+    q: "Can Patients with Keratoconus Undergo MS-39 Guided Femto LASIK?",
+    a: "Femto LASIK is generally not recommended for patients with keratoconus because the condition affects corneal strength and shape. A specialist assessment is needed to discuss suitable alternatives.",
+  },
+  {
+    q: "How Long Should My Glasses Prescription Be Stable Before Surgery?",
+    a: "Your prescription should generally remain stable for at least one year before surgery. Your surgeon will review previous prescriptions and current test results to confirm stability.",
+  },
+  {
+    q: "What Are the Possible Side Effects and Complications of MS-39 Guided Femto LASIK?",
+    a: "Possible side effects include dry eyes, light sensitivity, glare, halos and temporary fluctuations in vision. Less common complications can include infection, inflammation or changes in corneal healing.",
+  },
+  {
+    q: "Can MS-39 Guided Femto LASIK Cause Halos, Glare or Night-Vision Problems?",
+    a: "Some patients experience halos, glare or difficulty seeing clearly at night during recovery. These symptoms may improve as the eyes heal, but persistent problems should be assessed by your surgeon.",
+  },
+  {
+    q: "How Soon Will My Vision Become Clear After MS-39 Guided Femto LASIK?",
+    a: "Many patients notice clearer vision within the first few days. However, temporary blurriness and fluctuations can occur while the eyes heal.",
+  },
+  {
+    q: "How Many Days Off Work Will I Need After Femto LASIK?",
+    a: "Many patients return to desk-based work within one or two days, depending on their recovery. Your surgeon will advise when it is safe to resume your usual activities.",
+  },
+  {
+    q: "How Much Does MS-39 Guided Femto LASIK Cost, and What Is Included in the Treatment Package?",
+    a: "The cost depends on your prescription, screening results and treatment requirements. Your personalised estimate is provided after assessment and may include diagnostic scans, the procedure and scheduled follow-up visits.",
+  },
+];
+
 export default function PillarPage() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -97,9 +160,23 @@ export default function PillarPage() {
     },
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* 01 — HERO */}
       <section className="hero" aria-labelledby="hero-h1">
@@ -476,6 +553,38 @@ export default function PillarPage() {
           </ul>
           <p className="notice"><strong>Important Note:</strong> MS-39 Guided Femto LASIK is currently available only at our Rawalpindi and Islamabad branches. Please contact our team to book your assessment at either location.</p>
           <div className="btn-row"><BookCta>Book Your Eye Assessment</BookCta></div>
+        </div>
+      </section>
+
+      {/* 15 — FAQS */}
+      <section id="faq" className="sec sec-paper faqs" aria-labelledby="faq-h2">
+        <div className="wrap faq-grid">
+          <Reveal className="faq-aside">
+            <div className="faq-sticky">
+              <p className="eyebrow">FAQs</p>
+              <h2 id="faq-h2" className="display-lg">Frequently Asked Questions</h2>
+              <p className="lede">
+                Clear answers about MS-39 3D corneal mapping, suitability, safety, recovery, and treatment planning.
+              </p>
+              <div className="btn-row"><BookCta>Book Your Eye Assessment</BookCta></div>
+            </div>
+          </Reveal>
+          <ol className="faq-list">
+            {faqs.map((item, i) => (
+              <Reveal as="li" key={item.q} delay={(i % 4) * 35}>
+                <details className="faq-item" open={i === 0}>
+                  <summary className="faq-q">
+                    <span className="faq-idx" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="faq-title">{item.q}</h3>
+                    <span className="faq-icon" aria-hidden="true" />
+                  </summary>
+                  <div className="faq-a">
+                    <p>{item.a}</p>
+                  </div>
+                </details>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
     </>
