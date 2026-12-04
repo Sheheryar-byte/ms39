@@ -47,8 +47,9 @@ export default function LocationPage({ params }: { params: { city: string } }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="page-head" aria-labelledby="h1">
         <div className="wrap">
-          <Breadcrumbs items={[{ name: `${b.city} Branch`, path: `/locations/${b.slug}/` }]} />
+          <Breadcrumbs items={[{ name: "Locations", path: "/locations/" }, { name: `${b.city} Branch`, path: `/locations/${b.slug}/` }]} />
           <nav className="city-tabs" aria-label="Choose a branch">
+            <Link href="/locations/">All Locations</Link>
             {BRANCHES.map((x) => (
               <Link key={x.slug} href={`/locations/${x.slug}/`} aria-current={x.slug === b.slug ? "page" : undefined}>
                 {x.city}
