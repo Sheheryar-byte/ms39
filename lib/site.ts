@@ -12,7 +12,7 @@ export type Branch = {
 const VERCEL_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (VERCEL_HOST ? (VERCEL_HOST.startsWith("http") ? VERCEL_HOST : `https://${VERCEL_HOST}`) : "https://ms39femtolasik.com")
+  (VERCEL_HOST ? (VERCEL_HOST.startsWith("http") ? VERCEL_HOST : `https://${VERCEL_HOST}`) : "https://www.ms39femtolasik.com")
 ).replace(/\/$/, "");
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923208113747";
 export const HOSPITAL = "Amanat Eye Hospital";

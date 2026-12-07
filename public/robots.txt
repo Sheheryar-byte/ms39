@@ -1,4 +1,7 @@
+User-agent: Googlebot
+Allow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://ms39femtolasik.com/sitemap.xml
+Sitemap: https://www.ms39femtolasik.com/sitemap.xml

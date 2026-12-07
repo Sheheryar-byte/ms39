@@ -342,8 +342,8 @@ export default function PillarPage() {
             </div>
             <Reveal className="wrap stage-copy">
               <span className="stage-tag stage-tag-b">Stage 2</span>
-              <h3 className="display-md">SCHWIND AMARIS 1050RS Excimer Laser</h3>
-              <p>Reshapes the underlying corneal tissue to correct your glasses prescription.</p>
+              <h3 className="display-md">Excimer Laser</h3>
+              <p>Reshapes the underlying corneal tissue with SCHWIND AMARIS 1050RS to correct your glasses prescription.</p>
             </Reveal>
           </li>
         </ol>
