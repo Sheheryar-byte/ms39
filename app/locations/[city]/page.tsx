@@ -69,9 +69,24 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               <p className="loc-line"><Phone width={20} height={20} /><span>
                 {b.phones.map((p, i) => (<span key={p}>{i > 0 && " | "}<a href={telHref(p)}>{p}</a></span>))}
               </span></p>
+              {b.whatsapp && (
+                <p className="loc-line">
+                  <WhatsApp width={20} height={20} />
+                  <span>
+                    WhatsApp:{" "}
+                    <a
+                      href={whatsappHref(`Hello Amanat Eye Hospital, I would like to book an assessment at the ${b.city} branch.`, b.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {b.whatsapp}
+                    </a>
+                  </span>
+                </p>
+              )}
               <div className="btn-row">
                 {b.ms39 ? (
-                  <BookCta>Book Your Eye Assessment</BookCta>
+                  <BookCta phone={b.whatsapp}>Book Your Eye Assessment</BookCta>
                 ) : (
                   <a className="btn btn-primary" href={telHref(b.phones[0])}><Phone width={18} height={18} /><span>Call this branch</span></a>
                 )}
@@ -92,10 +107,10 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               <>
                 <p className="lede">Your eye assessment at our {b.city} branch includes detailed 3D corneal imaging. Your surgeon then determines whether MS-39 Guided Femto LASIK is suitable for you.</p>
                 <div className="btn-row">
-                  <BookCta>Book Your Eye Assessment</BookCta>
+                  <BookCta phone={b.whatsapp}>Book Your Eye Assessment</BookCta>
                   <ButtonLink href={ROUTES.pillar} variant="ghost">About MS-39 Technology</ButtonLink>
                 </div>
-                <p className="fine">Contact us by call or <a className="text-link" href={whatsappHref(`Hello Amanat Eye Hospital, I would like to book an assessment at the ${b.city} branch.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a> to arrange your visit.</p>
+                <p className="fine">Contact us by call or <a className="text-link" href={whatsappHref(`Hello Amanat Eye Hospital, I would like to book an assessment at the ${b.city} branch.`, b.whatsapp)} target="_blank" rel="noopener noreferrer">WhatsApp</a> to arrange your visit.</p>
               </>
             ) : (
               <>

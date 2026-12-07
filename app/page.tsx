@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import JourneyTimeline from "@/components/JourneyTimeline";
 import { BookCta, ButtonLink } from "@/components/Cta";
 import { EpitheliumMap, OctSection, ScanRings, TopographyDiagram } from "@/components/Diagrams";
-import { ArrowDown, Pin, Play } from "@/components/Icons";
+import { ArrowDown, Play } from "@/components/Icons";
 import { buildMetadata } from "@/lib/seo";
 import { HOSPITAL, ROUTES, SITE_URL } from "@/lib/site";
 
@@ -191,25 +191,20 @@ export default function PillarPage() {
           <span className="hud-ring" />
         </div>
         <div className="wrap hero-inner">
-          <p className="eyebrow eyebrow-light">MS-39 Guided Femto LASIK in Pakistan · Glasses removal surgery</p>
-          <h1 id="hero-h1" className="display-xl">
-            Know What Your Eyes Need <em>Before</em> You Get Rid of Your Glasses.
+          <h1 id="hero-h1" className="hero-title">
+            MS-39 Guided Femto LASIK in Pakistan · Glasses removal surgery
           </h1>
+          <p className="hero-sub">
+            Know What Your Eyes Need Before You Get Rid of Your Glasses.
+          </p>
           <p className="lede lede-light">
             MS-39 Guided Femto LASIK combines advanced 3D corneal mapping with Femtosecond and excimer laser technology to plan and perform glasses removal surgery.
           </p>
           <div className="btn-row">
-            <BookCta>Book Your Eye Assessment</BookCta>
             <ButtonLink href="#technology" variant="dark-ghost" arrow={false}>
               Explore the Technology
             </ButtonLink>
           </div>
-          <p className="hero-exclusive">
-            <Pin width={16} height={16} />
-            <span>
-              Available in Pakistan at {HOSPITAL} — <Link href={ROUTES.locations}>Find them</Link>
-            </span>
-          </p>
         </div>
         <a href="#technology" className="scroll-cue" aria-label="Scroll to the MS-39 technology section">
           <span>Scroll</span>

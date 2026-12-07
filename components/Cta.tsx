@@ -45,8 +45,16 @@ export function ContactActions({ dark = false, phone = PRIMARY_PHONE }: { dark?:
   );
 }
 
-export const BookCta = ({ children = "Book Your Eye Assessment", variant = "primary" as Variant }) => (
-  <a className={`btn btn-${variant}`} href={whatsappHref(WHATSAPP_DEFAULT_TEXT)} target="_blank" rel="noopener noreferrer">
+export const BookCta = ({
+  children = "Book Your Eye Assessment",
+  variant = "primary" as Variant,
+  phone,
+}: {
+  children?: React.ReactNode;
+  variant?: Variant;
+  phone?: string;
+}) => (
+  <a className={`btn btn-${variant}`} href={whatsappHref(WHATSAPP_DEFAULT_TEXT, phone)} target="_blank" rel="noopener noreferrer">
     <span>{children}</span>
     <ArrowRight width={18} height={18} />
   </a>

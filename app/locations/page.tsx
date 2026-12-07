@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Reveal from "@/components/Reveal";
-import { ArrowRight, Check, Pin } from "@/components/Icons";
+import { ArrowRight, Check, Phone, Pin, WhatsApp } from "@/components/Icons";
 import { buildMetadata } from "@/lib/seo";
-import { HOSPITAL, SITE_URL } from "@/lib/site";
+import { getBranch, HOSPITAL, SITE_URL, telHref, WHATSAPP_DEFAULT_TEXT, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Eye Clinics Using SCHWIND MS-39 Technology Worldwide",
@@ -13,14 +13,25 @@ export const metadata: Metadata = buildMetadata({
   path: "/locations/",
 });
 
+type AddressItem = {
+  label?: string;
+  text: string;
+  href?: string;
+  contact?: string;
+  whatsapp?: string;
+};
+
 type Clinic = {
   name: string;
-  addresses: { label?: string; text: string; href?: string }[];
+  addresses: AddressItem[];
   note?: string;
   website: string;
   websiteLabel: string;
   featured?: boolean;
 };
+
+const rawalpindi = getBranch("rawalpindi");
+const islamabad = getBranch("islamabad");
 
 const countries: { id: string; country: string; clinics: Clinic[] }[] = [
   {
@@ -35,11 +46,15 @@ const countries: { id: string; country: string; clinics: Clinic[] }[] = [
             label: "Rawalpindi Branch",
             text: "10-D Mayo Road, Civil Lines, Rawalpindi 46000, Pakistan",
             href: "/locations/rawalpindi/",
+            contact: rawalpindi?.phones[0],
+            whatsapp: rawalpindi?.whatsapp,
           },
           {
             label: "Islamabad Branch",
             text: "2nd Floor, Razia Sharif Plaza, Jinnah Avenue, Blue Area, G-7/3, Islamabad 44000, Pakistan",
             href: "/locations/islamabad/",
+            contact: islamabad?.phones[0],
+            whatsapp: islamabad?.whatsapp,
           },
         ],
         note: "Both branch pages list MS-39 Guided Femto LASIK as an available service.",
@@ -163,6 +178,33 @@ export default function LocationsPage() {
                               </strong>
                             )}
                             <span>{addr.text}</span>
+                            {(addr.contact || addr.whatsapp) && (
+                              <span className="clinic-branch-meta">
+                                {addr.contact && (
+                                  <span className="clinic-contact-item">
+                                    <Phone width={15} height={15} />
+                                    <span>
+                                      Contact: <a href={telHref(addr.contact)}>{addr.contact}</a>
+                                    </span>
+                                  </span>
+                                )}
+                                {addr.whatsapp && (
+                                  <span className="clinic-contact-item">
+                                    <WhatsApp width={15} height={15} />
+                                    <span>
+                                      WhatsApp:{" "}
+                                      <a
+                                        href={whatsappHref(WHATSAPP_DEFAULT_TEXT, addr.whatsapp)}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                      >
+                                        {addr.whatsapp}
+                                      </a>
+                                    </span>
+                                  </span>
+                                )}
+                              </span>
+                            )}
                           </div>
                         </li>
                       ))}

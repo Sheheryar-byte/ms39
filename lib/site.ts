@@ -3,6 +3,7 @@ export type Branch = {
   city: string;
   address: string;
   phones: string[];
+  whatsapp?: string;
   /** MS-39 Guided Femto LASIK availability — Rawalpindi and Islamabad ONLY. */
   ms39: boolean;
   mapQuery: string;
@@ -22,7 +23,8 @@ export const BRANCHES: Branch[] = [
     slug: "rawalpindi",
     city: "Rawalpindi",
     address: "10-D Mayo Road, Civil Lines, Rawalpindi",
-    phones: ["03208113747"],
+    phones: ["(051) 8439993"],
+    whatsapp: "0300-0545879",
     ms39: true,
     mapQuery: "Amanat Eye Hospital, 10-D Mayo Road, Civil Lines, Rawalpindi",
   },
@@ -30,7 +32,8 @@ export const BRANCHES: Branch[] = [
     slug: "islamabad",
     city: "Islamabad",
     address: "2nd Floor, Razia Sharif Plaza, Jinnah Avenue, Blue Area, G-7/3, Islamabad",
-    phones: ["03208113747", "+92 51 843 8021"],
+    phones: ["+92 51 843 8021"],
+    whatsapp: "0307 8439993",
     ms39: true,
     mapQuery: "Amanat Eye Hospital, Razia Sharif Plaza, Jinnah Avenue, Blue Area, Islamabad",
   },
@@ -56,15 +59,21 @@ export const MS39_BRANCHES = BRANCHES.filter((b) => b.ms39);
 
 export const getBranch = (slug: string) => BRANCHES.find((b) => b.slug === slug);
 
+function toIntlDigits(phone: string) {
+  const digits = phone.replace(/[^\d]/g, "");
+  return digits.startsWith("92") ? digits : `92${digits.replace(/^0/, "")}`;
+}
+
 /** "03208113747" -> "tel:+923208113747" ; "+92 51 843 8021" -> "tel:+92518438021" */
 export function telHref(phone: string) {
   const digits = phone.replace(/[^\d+]/g, "");
-  return `tel:${digits.startsWith("+") ? digits : "+92" + digits.replace(/^0/, "")}`;
+  return `tel:${digits.startsWith("+") ? digits : "+" + toIntlDigits(digits)}`;
 }
 
-export function whatsappHref(text?: string) {
+export function whatsappHref(text?: string, phone?: string) {
+  const num = phone ? toIntlDigits(phone) : WHATSAPP_NUMBER;
   const q = text ? `?text=${encodeURIComponent(text)}` : "";
-  return `https://wa.me/${WHATSAPP_NUMBER}${q}`;
+  return `https://wa.me/${num}${q}`;
 }
 
 export const ROUTES = {

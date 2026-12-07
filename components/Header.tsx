@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Cross, Phone } from "./Icons";
-import { NAV, PRIMARY_PHONE, ROUTES, telHref } from "@/lib/site";
+import { Menu, Cross } from "./Icons";
+import { NAV, ROUTES } from "@/lib/site";
 
 export default function Header() {
   const pathname = usePathname() || "/";
@@ -66,9 +66,6 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
-            <a className="header-phone" href={telHref(PRIMARY_PHONE)} aria-label={`Call ${PRIMARY_PHONE}`}>
-              <Phone width={18} height={18} />
-            </a>
             <button
               type="button"
               className="menu-btn"
